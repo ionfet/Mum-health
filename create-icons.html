@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vytvoření ikon pro Mum Health</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .icon-preview { margin: 20px; text-align: center; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Generátor ikon pro Mum Health PWA</h1>
+    <p>Tato stránka vytvoří ikony v různých velikostech pro progresivní webovou aplikaci.</p>
+    
+    <div class="icon-preview">
+        <h3>Náhled ikony:</h3>
+        <canvas id="preview" width="200" height="200"></canvas>
+    </div>
+    
+    <button onclick="generateIcons()">Vygenerovat všechny ikony</button>
+    <div id="downloads"></div>
+
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const scale = size / 200; // Base size is 200px
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#ff6b9d');
+            gradient.addColorStop(1, '#ffa726');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Heart icon
+            ctx.fillStyle = 'white';
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const heartSize = size * 0.4;
+            
+            // Draw heart shape
+            ctx.beginPath();
+            const topCurveHeight = heartSize * 0.3;
+            ctx.moveTo(centerX, centerY + topCurveHeight);
+            
+            // Left side of heart
+            ctx.bezierCurveTo(
+                centerX, centerY, 
+                centerX - heartSize / 2, centerY, 
+                centerX - heartSize / 2, centerY + topCurveHeight
+            );
+            ctx.bezierCurveTo(
+                centerX - heartSize / 2, centerY + (heartSize * 0.5), 
+                centerX, centerY + (heartSize * 0.5), 
+                centerX, centerY + heartSize
+            );
+            
+            // Right side of heart
+            ctx.bezierCurveTo(
+                centerX, centerY + (heartSize * 0.5), 
+                centerX + heartSize / 2, centerY + (heartSize * 0.5), 
+                centerX + heartSize / 2, centerY + topCurveHeight
+            );
+            ctx.bezierCurveTo(
+                centerX + heartSize / 2, centerY, 
+                centerX, centerY, 
+                centerX, centerY + topCurveHeight
+            );
+            
+            ctx.fill();
+            
+            // Add cross symbol for health
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.02;
+            const crossSize = size * 0.15;
+            
+            // Vertical line
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - crossSize);
+            ctx.lineTo(centerX, centerY + crossSize);
+            ctx.stroke();
+            
+            // Horizontal line
+            ctx.beginPath();
+            ctx.moveTo(centerX - crossSize, centerY);
+            ctx.lineTo(centerX + crossSize, centerY);
+            ctx.stroke();
+        }
+        
+        function generateIcons() {
+            const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+            const downloadsDiv = document.getElementById('downloads');
+            downloadsDiv.innerHTML = '<h3>Stažení ikon:</h3>';
+            
+            sizes.forEach(size => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                
+                drawIcon(canvas, size);
+                
+                // Create download link
+                canvas.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `icon-${size}x${size}.png`;
+                    link.textContent = `Stáhnout ${size}x${size}px`;
+                    link.style.display = 'block';
+                    link.style.margin = '5px 0';
+                    
+                    downloadsDiv.appendChild(link);
+                });
+            });
+        }
+        
+        // Draw preview
+        const previewCanvas = document.getElementById('preview');
+        drawIcon(previewCanvas, 200);
+    </script>
+</body>
+</html>

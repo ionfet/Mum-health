@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mum Health - Zdraví pro mamu</title>
+    <meta name="description" content="Progressive web app pro sledování a podporu zdraví mamy">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mum Health">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">
+                    <i class="fas fa-heart"></i>
+                    Mum Health
+                </h1>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav" id="navigation">
+            <div class="nav-item active" data-section="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Přehled</span>
+            </div>
+            <div class="nav-item" data-section="health">
+                <i class="fas fa-heartbeat"></i>
+                <span>Zdraví</span>
+            </div>
+            <div class="nav-item" data-section="nutrition">
+                <i class="fas fa-apple-alt"></i>
+                <span>Výživa</span>
+            </div>
+            <div class="nav-item" data-section="exercise">
+                <i class="fas fa-dumbbell"></i>
+                <span>Cvičení</span>
+            </div>
+            <div class="nav-item" data-section="wellbeing">
+                <i class="fas fa-spa"></i>
+                <span>Pohoda</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="container">
+                    <h2>Vítejte zpět! 👋</h2>
+                    <p class="subtitle">Jak se dnes cítíte?</p>
+                    
+                    <!-- Quick Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-glass-water"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Hydratace</h3>
+                                <p class="stat-value">6/8</p>
+                                <p class="stat-label">sklenic vody</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Spánek</h3>
+                                <p class="stat-value">7.5h</p>
+                                <p class="stat-label">včera v noci</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-walking"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Kroky</h3>
+                                <p class="stat-value">8,420</p>
+                                <p class="stat-label">dnes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-smile"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Nálada</h3>
+                                <p class="stat-value">😊</p>
+                                <p class="stat-label">dobrá</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3>Rychlé akce</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="logWater()">
+                                <i class="fas fa-plus"></i>
+                                Přidat vodu
+                            </button>
+                            <button class="action-btn" onclick="logMood()">
+                                <i class="fas fa-heart"></i>
+                                Zaznamenat náladu
+                            </button>
+                            <button class="action-btn" onclick="startExercise()">
+                                <i class="fas fa-play"></i>
+                                Začít cvičit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Section -->
+            <section id="health" class="section">
+                <div class="container">
+                    <h2>Zdraví</h2>
+                    <div class="health-tracking">
+                        <div class="health-card">
+                            <h3>Tlak krve</h3>
+                            <div class="health-input">
+                                <input type="number" placeholder="Systolický" id="systolic">
+                                <span>/</span>
+                                <input type="number" placeholder="Diastolický" id="diastolic">
+                                <button onclick="logBloodPressure()">Uložit</button>
+                            </div>
+                        </div>
+                        
+                        <div class="health-card">
+                            <h3>Váha</h3>
+                            <div class="health-input">
+                                <input type="number" placeholder="kg" id="weight">
+                                <button onclick="logWeight()">Uložit</button>
+                            </div>
+                        </div>
+                        
+                        <div class="health-card">
+                            <h3>Symptomy</h3>
+                            <div class="symptoms">
+                                <button class="symptom-btn" onclick="toggleSymptom(this, 'headache')">Bolest hlavy</button>
+                                <button class="symptom-btn" onclick="toggleSymptom(this, 'fatigue')">Únava</button>
+                                <button class="symptom-btn" onclick="toggleSymptom(this, 'nausea')">Nevolnost</button>
+                                <button class="symptom-btn" onclick="toggleSymptom(this, 'backpain')">Bolest zad</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nutrition Section -->
+            <section id="nutrition" class="section">
+                <div class="container">
+                    <h2>Výživa</h2>
+                    <div class="nutrition-tracking">
+                        <div class="meal-card">
+                            <h3>Snídaně</h3>
+                            <div class="meal-input">
+                                <input type="text" placeholder="Co jste snědla?" id="breakfast">
+                                <button onclick="logMeal('breakfast')">Přidat</button>
+                            </div>
+                        </div>
+                        
+                        <div class="meal-card">
+                            <h3>Oběd</h3>
+                            <div class="meal-input">
+                                <input type="text" placeholder="Co jste snědla?" id="lunch">
+                                <button onclick="logMeal('lunch')">Přidat</button>
+                            </div>
+                        </div>
+                        
+                        <div class="meal-card">
+                            <h3>Večeře</h3>
+                            <div class="meal-input">
+                                <input type="text" placeholder="Co jste snědla?" id="dinner">
+                                <button onclick="logMeal('dinner')">Přidat</button>
+                            </div>
+                        </div>
+                        
+                        <div class="nutrition-tips">
+                            <h3>Tipy pro dnešek</h3>
+                            <ul>
+                                <li>Nezapomeňte na vitamín D</li>
+                                <li>Přidejte do jídla listovou zeleninu</li>
+                                <li>Pijte dostatek vody</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercise Section -->
+            <section id="exercise" class="section">
+                <div class="container">
+                    <h2>Cvičení</h2>
+                    <div class="exercise-content">
+                        <div class="workout-categories">
+                            <div class="workout-card" onclick="startWorkout('prenatal')">
+                                <i class="fas fa-baby"></i>
+                                <h3>Prenatální jóga</h3>
+                                <p>15-30 min</p>
+                            </div>
+                            
+                            <div class="workout-card" onclick="startWorkout('walking')">
+                                <i class="fas fa-walking"></i>
+                                <h3>Procházka</h3>
+                                <p>20-45 min</p>
+                            </div>
+                            
+                            <div class="workout-card" onclick="startWorkout('stretching')">
+                                <i class="fas fa-compress-arrows-alt"></i>
+                                <h3>Protažení</h3>
+                                <p>10-20 min</p>
+                            </div>
+                            
+                            <div class="workout-card" onclick="startWorkout('breathing')">
+                                <i class="fas fa-wind"></i>
+                                <h3>Dechová cvičení</h3>
+                                <p>5-15 min</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wellbeing Section -->
+            <section id="wellbeing" class="section">
+                <div class="container">
+                    <h2>Pohoda</h2>
+                    <div class="wellbeing-content">
+                        <div class="mood-tracker">
+                            <h3>Jak se dnes cítíte?</h3>
+                            <div class="mood-options">
+                                <button class="mood-btn" onclick="setMood('great')">😄 Skvěle</button>
+                                <button class="mood-btn" onclick="setMood('good')">😊 Dobře</button>
+                                <button class="mood-btn" onclick="setMood('ok')">😐 OK</button>
+                                <button class="mood-btn" onclick="setMood('tired')">😴 Unavená</button>
+                                <button class="mood-btn" onclick="setMood('stressed')">😰 Stresovaná</button>
+                            </div>
+                        </div>
+                        
+                        <div class="meditation">
+                            <h3>Relaxace</h3>
+                            <div class="meditation-options">
+                                <button class="meditation-btn" onclick="startMeditation(5)">
+                                    <i class="fas fa-om"></i>
+                                    5 min meditace
+                                </button>
+                                <button class="meditation-btn" onclick="startMeditation(10)">
+                                    <i class="fas fa-leaf"></i>
+                                    10 min relaxace
+                                </button>
+                                <button class="meditation-btn" onclick="startBreathing()">
+                                    <i class="fas fa-wind"></i>
+                                    Dechové cvičení
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="daily-affirmation">
+                            <h3>Dnes si připomeňte</h3>
+                            <div class="affirmation-card">
+                                <p>"Jsem silná, jsem schopná a zasloužím si lásku a péči."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    
+    <!-- PWA Installation -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
